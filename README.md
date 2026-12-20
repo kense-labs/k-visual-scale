@@ -1,22 +1,35 @@
 # k-visual-scale
 
-K1361 · 线性与对数尺度 · **实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1361 · 线性与对数尺度 · **v0.2.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 连续线性与自然对数投影，视口 1–1000000，忽略非有限样本但拒绝其坐标。常数列映射到中点，对数域要求正数，拒绝不可表示的跨度。提供均匀或指数刻度、图例标签和最近点选择。不含坐标轴绘制，未证明任意浮点精度。
 
-## 使用与验证
+## 架构与安装
 
-在消费项目运行 `k add kense-labs/k-visual-scale` 和 `k lock`，然后在源码中使用 `import visual_scale;`。
+公开接口与实现位于 [`visual_scale.k`](visual_scale.k)。
 
-[实现](visual_scale.k) · [端到端示例](tests/e2e.k) · [验证记录与反例](verification/README.md)
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import visual_scale;`：
 
-~~~sh
+```sh
+k add kense-labs/k-visual-scale --version "^0.2.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](visual_scale.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
 k install --locked --offline
 k test --locked --offline
 k verify
 k build --locked --offline
-~~~
+k publish --dry-run
+```
 
-线性域下端 -2–2、跨度 0–4、待投影值 -3–6、视口 120。独立整数步长判定精确坐标，越界保留原值。NaN、空序列、对数、刻度与选择见端到端。
+验证域：线性域下端 -2–2、跨度 0–4、待投影值 -3–6、视口 120。独立整数步长判定精确坐标，越界保留原值。NaN、空序列、对数、刻度与选择见端到端。
 
-[设计](DESIGN.md)、[接口草案](API.md)和[验收规划](ACCEPTANCE.md)保留立项时的约定。已验证边界以当前证据为准。
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
